@@ -1,0 +1,3 @@
+overall_rank,overall_rank_score,model_key,model_name,has_lora,num_inference_steps,fid_real,kid_real,clip_text_mean,clip_ref_mean,clip_diversity,psnr_ref_mean,ssim_ref_mean,rank_fid_real,rank_kid_real,rank_clip_text_mean,rank_clip_ref_mean,rank_clip_diversity,rank_psnr_ref_mean,rank_ssim_ref_mean
+1.0,1.3571428571428572,base,base,False,8,367.2593326309574,,0.2400408387184143,1.0,0.5349180698394775,100.0,1.0,2.0,1.5,2.0,1.0,1.0,1.0,1.0
+2.0,1.6428571428571428,swd_joint,swd_joint,True,8,363.69629635998,,0.25353047251701355,0.9244757890701294,0.5251402854919434,17.724555641838922,0.8598823547363281,1.0,1.5,1.0,2.0,2.0,2.0,2.0

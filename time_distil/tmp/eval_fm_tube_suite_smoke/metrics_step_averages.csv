@@ -1,0 +1,2 @@
+group,has_lora,num_inference_steps,num_images,clip_error,inception_error,fid_real,kid_real,clip_text_mean,clip_ref_mean,clip_diversity,psnr_ref_mean,ssim_ref_mean
+all_models,0.0,8.0,4.0,,,419.54035588441707,-0.0310229625342889,0.2419037669897079,1.0,0.4230223298072815,100.0,1.0

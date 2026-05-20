@@ -1,0 +1,2 @@
+model_key,model_name,has_lora,num_inference_steps,image_dir,num_images,clip_model_id,clip_error,inception_error,fid_real,kid_real,clip_text_mean,clip_ref_mean,clip_diversity,psnr_ref_mean,ssim_ref_mean
+base,base,False,8,tmp/eval_fm_tube_suite_smoke/generated/base/step_08,4,openai/clip-vit-large-patch14,,,419.54035588441707,-0.031022962534288993,0.24190376698970795,1.0,0.4230223298072815,100.0,1.0

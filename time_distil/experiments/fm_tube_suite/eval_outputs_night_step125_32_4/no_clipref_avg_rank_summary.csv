@@ -1,0 +1,8 @@
+model_key,avg_rank,step_wins,sum_total_score,avg_score_10,best_step,best_step_score
+baseline_no_wasserstein,2.6,2,204.917791,6.830593,24,44.918699
+sinkhorn_displacement,3.2,0,204.683492,6.822783,24,45.32032
+sinkhorn_joint,3.4,1,204.9955,6.833183,24,45.595739
+swd_displacement,4.2,0,201.822817,6.727427,24,45.455586
+swd_joint,4.6,1,201.69813,6.723271,24,43.499375
+sinkhorn_endpoint,4.8,1,203.2573,6.775243,24,46.200761
+swd_endpoint,5.2,0,201.61862,6.720621,24,44.534807

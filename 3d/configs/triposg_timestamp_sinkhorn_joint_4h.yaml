@@ -1,0 +1,32 @@
+data:
+  dataset_name: allenai/objaverse
+  max_samples: 1024
+  image_size: 128
+
+cache:
+  enabled: true
+  cache_dir: ./cache/triposg_sinkhorn_4h
+  anchor_mode: teacher_endpoint
+
+distillation:
+  strategy: timestamp_progression_sinkhorn_joint
+  teacher_steps_per_target: 4
+  student_substeps: 1
+  lambda_sinkhorn: 0.1
+  anchor_mode: teacher_endpoint
+
+train:
+  output_dir: ./runs/triposg_timestamp_sinkhorn_joint_4h
+  train_batch_size: 2
+  max_train_steps: 5000
+  max_train_seconds: 14400
+
+sample:
+  enabled: true
+  every_steps: 250
+  before_checkpoint: true
+  num_preview_samples: 1
+  inference_steps: [2]
+
+checkpoint:
+  every_steps: 250

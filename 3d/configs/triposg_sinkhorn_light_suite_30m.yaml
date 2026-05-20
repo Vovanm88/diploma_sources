@@ -1,0 +1,33 @@
+data:
+  dataset_name: allenai/objaverse
+  max_samples: 256
+  image_size: 128
+
+cache:
+  enabled: false
+  anchor_mode: teacher_endpoint
+
+distillation:
+  strategy: timestamp_progression_sinkhorn_joint
+  teacher_steps_per_target: 4
+  student_substeps: 1
+  lambda_sinkhorn: 0.05
+  sinkhorn_iters: 5
+  anchor_mode: teacher_endpoint
+
+train:
+  output_dir: ./runs/suite_30m/sinkhorn_light_t4
+  train_batch_size: 2
+  max_train_steps: 100000
+  max_train_seconds: 600
+
+sample:
+  enabled: true
+  every_steps: 200
+  before_checkpoint: true
+  num_preview_samples: 1
+  inference_steps: [2]
+
+checkpoint:
+  every_steps: 200
+

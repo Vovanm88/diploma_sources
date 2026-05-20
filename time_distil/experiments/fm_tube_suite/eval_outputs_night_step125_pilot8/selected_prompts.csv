@@ -1,0 +1,33 @@
+index,sample_id,prompt
+0,481743976,"<|im_start|>user
+a man and woman wearing brown shirts<|im_end|>
+<|im_start|>assistant
+"
+1,462078255,"<|im_start|>user
+a black and white photo of a fountain<|im_end|>
+<|im_start|>assistant
+"
+2,3315001562,"<|im_start|>user
+a blurry image of a field with a sky in the background<|im_end|>
+<|im_start|>assistant
+"
+3,3105147974,"<|im_start|>user
+a large house with a green lawn and bushes<|im_end|>
+<|im_start|>assistant
+"
+4,3804382364,"<|im_start|>user
+a mother deer and her two young fawns<|im_end|>
+<|im_start|>assistant
+"
+5,3651890513,"<|im_start|>user
+a black and white photo of a circular design<|im_end|>
+<|im_start|>assistant
+"
+6,3652703212,"<|im_start|>user
+a black and white image of a circular pattern<|im_end|>
+<|im_start|>assistant
+"
+7,3652648162,"<|im_start|>user
+a black and white image of a flower<|im_end|>
+<|im_start|>assistant
+"

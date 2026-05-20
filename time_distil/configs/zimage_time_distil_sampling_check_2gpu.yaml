@@ -1,0 +1,77 @@
+model:
+  pretrained_model_name_or_path: Tongyi-MAI/Z-Image
+  pretrained_transformer: null
+  dtype: bf16
+  quantize: null
+  gradient_checkpointing: true
+  latent_channels: 16
+  vae_scale_factor: 8
+  lora:
+    rank: 32
+    alpha: 32
+    target_modules: ["to_k", "to_q", "to_v", "to_out.0"]
+
+data:
+  metadata_path: /home/Ubuntu/imagenet/metadata.jsonl
+  caption_field: caption
+  id_field: null
+  max_captions: 16
+  seed: 0
+
+text_cache:
+  cache_dir: ./tmp/zimage_text_cache_sampling_check_2gpu
+  shard_size: 8
+  max_sequence_length: 512
+  include_negative: false
+  negative_prompt: ""
+  encode_batch_size: 4
+
+distillation:
+  strategy: skip_step_teacher
+  teacher_steps_per_target: 2
+  student_substeps: 1
+  loss: mse
+  timestep_sampling: uniform
+
+train:
+  output_dir: ./tmp/zimage_time_distil_sampling_check_2gpu
+  train_batch_size: 1
+  num_workers: 0
+  max_train_steps: 4
+  gradient_accumulation_steps: 1
+  learning_rate: 5e-5
+  lr_scheduler: constant
+  lr_warmup_steps: 0
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_weight_decay: 0.01
+  adam_epsilon: 1e-8
+  max_grad_norm: 1.0
+  mixed_precision: bf16
+  report_to: null
+  tracker_project_name: zimage_time_distil_sampling_check_2gpu
+  resolution: 256
+  seed: 0
+
+sample:
+  enabled: true
+  every_steps: 2
+  prompts:
+    - a small red cabin in snowy mountains at sunrise
+    - a cinematic portrait of a robot botanist in a greenhouse
+  negative_prompt: ""
+  height: 256
+  width: 256
+  teacher_steps: 24
+  guidance_scale: 4.0
+  seeds: [0]
+  student_step_counts: [24, 16, 12, 8, 4, 2]
+  gif: true
+
+checkpoint:
+  every_steps: 2
+  total_limit: 3
+
+logging:
+  logging_dir: logs
+  metrics_file: train_metrics.jsonl

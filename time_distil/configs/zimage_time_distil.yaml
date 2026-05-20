@@ -1,0 +1,76 @@
+model:
+  pretrained_model_name_or_path: Tongyi-MAI/Z-Image
+  pretrained_transformer: null
+  dtype: bf16
+  quantize: null
+  gradient_checkpointing: true
+  latent_channels: 16
+  vae_scale_factor: 8
+  lora:
+    rank: 32
+    alpha: 32
+    target_modules: ["to_k", "to_q", "to_v", "to_out.0"]
+
+data:
+  metadata_path: /home/Ubuntu/imagenet/metadata.jsonl
+  caption_field: caption
+  id_field: null
+  max_captions: null
+  seed: 0
+
+text_cache:
+  cache_dir: ./zimage_text_cache
+  shard_size: 1024
+  max_sequence_length: 512
+  include_negative: false
+  negative_prompt: ""
+  encode_batch_size: 8
+
+distillation:
+  strategy: skip_step_teacher
+  teacher_steps_per_target: 4
+  student_substeps: 1
+  loss: mse
+  timestep_sampling: uniform
+
+train:
+  output_dir: ./zimage_time_distil_runs/base_lora
+  train_batch_size: 1
+  num_workers: 0
+  max_train_steps: 1000
+  gradient_accumulation_steps: 1
+  learning_rate: 5e-5
+  lr_scheduler: constant
+  lr_warmup_steps: 0
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_weight_decay: 0.01
+  adam_epsilon: 1e-8
+  max_grad_norm: 1.0
+  mixed_precision: bf16
+  report_to: null
+  tracker_project_name: zimage_time_distil
+  resolution: 1024
+  seed: 0
+
+sample:
+  enabled: true
+  every_steps: 250
+  prompts:
+    - a photo of a golden retriever in a field
+  negative_prompt: ""
+  height: 1024
+  width: 1024
+  teacher_steps: 24
+  guidance_scale: 5.0
+  seeds: [0]
+  student_step_counts: [24, 16, 12, 8, 4, 2]
+  gif: true
+
+checkpoint:
+  every_steps: 200
+  total_limit: 5
+
+logging:
+  logging_dir: logs
+  metrics_file: train_metrics.jsonl

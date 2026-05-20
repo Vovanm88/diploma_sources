@@ -1,0 +1,29 @@
+data:
+  dataset_name: allenai/objaverse
+  max_samples: 32
+  image_size: 64
+
+cache:
+  enabled: false
+
+distillation:
+  strategy: timestamp_progression
+  teacher_steps_per_target: 2
+  student_substeps: 1
+
+train:
+  output_dir: ./runs/triposg_timestamp_progression_smoke_2gpu
+  train_batch_size: 2
+  max_train_steps: 4
+  max_train_seconds: 900
+  mixed_precision: bf16
+
+sample:
+  enabled: true
+  every_steps: 2
+  before_checkpoint: true
+  num_preview_samples: 1
+  inference_steps: [2]
+
+checkpoint:
+  every_steps: 2

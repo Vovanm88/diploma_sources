@@ -1,0 +1,85 @@
+model:
+  pretrained_model_name_or_path: Tongyi-MAI/Z-Image
+  pretrained_transformer: null
+  dtype: bf16
+  quantize: null
+  gradient_checkpointing: true
+  latent_channels: 16
+  vae_scale_factor: 8
+  lora:
+    rank: 32
+    alpha: 32
+    target_modules: ["to_k", "to_q", "to_v", "to_out.0"]
+
+data:
+  source: commoncanvas
+  commoncanvas_dataset: common-canvas/commoncatalog-cc-by
+  commoncanvas_subdir: 0/least_dim_range=1024-2048/aspect_ratio_bucket=1-1
+  max_shards: 1
+  caption_field: blip2_caption
+  image_size: 1024
+  seed: 0
+
+text_cache:
+  cache_dir: ./zimage_text_cache
+  shard_size: 1024
+  max_sequence_length: 512
+  include_negative: false
+  negative_prompt: ""
+  encode_batch_size: 4
+
+distillation:
+  input_source: image
+  strategy: fm_tube_swd
+  teacher_steps_per_target: 2
+  student_substeps: 1
+  tube_rho: 0.1
+  tube_mode: jump
+  lambda_pair: 1.0
+  lambda_swd: 0.1
+  swd_projections: 8
+  joint_gamma: 0.25
+  distribution_loss: swd
+  wasserstein_space: displacement
+
+train:
+  output_dir: ./tmp/zimage_time_distil_commoncanvas_fm_tube_displacement_swd_10step
+  train_batch_size: 1
+  num_workers: 0
+  max_train_steps: 10
+  gradient_accumulation_steps: 1
+  learning_rate: 5e-5
+  lr_scheduler: constant
+  lr_warmup_steps: 0
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_weight_decay: 0.01
+  adam_epsilon: 1e-8
+  max_grad_norm: 1.0
+  mixed_precision: bf16
+  report_to: null
+  tracker_project_name: zimage_time_distil_commoncanvas_fm_tube_displacement_swd_10step
+  resolution: 1024
+  seed: 0
+
+sample:
+  enabled: false
+  every_steps: 1000
+  prompts:
+    - smoke test prompt
+  negative_prompt: ""
+  height: 1024
+  width: 1024
+  teacher_steps: 24
+  guidance_scale: 5.0
+  seeds: [0]
+  student_step_counts: [24, 16, 12, 8, 4, 2]
+  gif: false
+
+checkpoint:
+  every_steps: 5
+  total_limit: 2
+
+logging:
+  logging_dir: logs
+  metrics_file: train_metrics.jsonl
